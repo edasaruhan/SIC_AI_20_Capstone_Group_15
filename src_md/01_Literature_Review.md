@@ -1,7 +1,7 @@
 ---
 title: "ErkenDestek — Literature Review"
 subtitle: "Predicting below-minimum mathematics proficiency (SDG 4.1.1) among Türkiye's 15-year-olds with explainable machine learning"
-author: "Group 15 · [Name Surname], [Name Surname], [Name Surname], [Name Surname] · Samsung Innovation Campus, AI Course, SDG 4 Capstone"
+author: "Group 15 · Semih Bekdaş, Umut Çağlar Çelik, Efe Kağan Önem · Samsung Innovation Campus, AI Course, SDG 4 Capstone"
 date: "30 November 2026"
 ---
 
@@ -31,14 +31,14 @@ A review is needed for four reasons.
 
 ## 1.3 Scope and search strategy
 
-We searched Google Scholar, DergiPark and TR Dizin, Crossref, Semantic Scholar, OpenAlex, arXiv and the OECD publications library in November 2026. Search terms combined *PISA*, *TIMSS*, *mathematics achievement*, *low performers*, *Level 2* and *Türkiye/Turkey* with *machine learning*, *random forest*, *XGBoost*, *SHAP*, *explainable*, *early warning*, *fairness*, *plausible values* and *sampling weights*. We included peer-reviewed journal articles, peer-reviewed conference papers and official OECD, MEB and ERG publications from 1999 to 2026. Every source was checked against its DOI or publisher page. Preprints were excluded, except one widely cited methods paper available only on arXiv (Hardt et al., 2016). The final set contains 70 sources. Twelve empirical ML studies are compared in detail in Table 1.
+We searched Google Scholar, DergiPark and TR Dizin, Crossref, Semantic Scholar, OpenAlex, arXiv and the OECD publications library in November 2026. Search terms combined *PISA*, *TIMSS*, *mathematics achievement*, *low performers*, *Level 2* and *Türkiye/Turkey* with *machine learning*, *random forest*, *XGBoost*, *SHAP*, *explainable*, *early warning*, *fairness*, *plausible values* and *sampling weights*. We included peer-reviewed journal articles, peer-reviewed conference papers and official OECD, MEB and ERG publications from 1999 to 2026. Every source was checked against its DOI or publisher page. Preprints were excluded, except one widely cited methods paper available only on arXiv (Hardt et al., 2016). The final set contains 72 sources. Twelve empirical ML studies are compared in detail in Table 1.
 
 # 2. Organization of the review
 
 The review is organized **thematically**. Within each theme, studies are presented **chronologically**, so that the evolution of methods is visible.
 
 | Theme | Question it answers for ErkenDestek |
-|---|---|
+|----------------------------------------|------------------------------------------------------------|
 | 1. ML prediction of achievement with international assessment data | Which models and designs work, and what performance is realistic? |
 | 2. Studies on Türkiye | What has already been done with Turkish data, and what is the closest prior work? |
 | 3. Non-malleable and malleable factors | Which factors are linked to low performance, and which can schools act on? |
@@ -69,7 +69,7 @@ The review is organized **thematically**. Within each theme, studies are present
 
 **PISA 2022 Türkiye (2025–2026).** Yılmaz and Atalay Kabasakal (2025) benchmarked multiple regression, LASSO, random forest, XGBoost, a neural network and a stacking ensemble on 6,427 students with 13 indices. Out-of-fold R² ranged from .27 (linear models) to .32 (stacking), with XGBoost at .31. ESCS ranked first in four of five methods, followed by self-efficacy and disciplinary climate; belonging, bullying and teacher–student relations ranked last. Yüksel and Kayır (2026) used a Chow test to justify separate regressions for low and high performers in PISA 2022 Türkiye. Disciplinary climate, curiosity and feeling safe predicted achievement among high performers, while curiosity, empathy, patience and socio-economic status predicted it among low performers. In other words, the factors that matter near the bottom of the distribution are not the same as those across the whole distribution.
 
-Yıldırım et al. (2026) is the first Türkiye study with a binary below-versus-above Level 2 target. On PISA 2018 (6,863 students, 186 schools, 62 variables), they compared Boruta, mutual-information and ReliefF feature selection with five classifiers, evaluated with repeated stratified cross-validation across plausible values, and explained results with conditional SHAP, PDP, ICE and ALE plots. A random forest with the top 20 mutual-information features gave the best balance of accuracy and simplicity. Socio-economic background, perceived test difficulty, occupational expectations, school stratum and behaviours that hinder learning were the top features.
+Yildirim et al. (2026) is the first Türkiye study with a binary below-versus-above Level 2 target. On PISA 2018 (6,863 students, 186 schools, 62 variables), they compared Boruta, mutual-information and ReliefF feature selection with five classifiers, evaluated with repeated stratified cross-validation across plausible values, and explained results with conditional SHAP, PDP, ICE and ALE plots. A random forest with the top 20 mutual-information features gave the best balance of accuracy and simplicity. Socio-economic background, perceived test difficulty, occupational expectations, school stratum and behaviours that hinder learning were the top features.
 
 Erduran et al. (2026) is the closest *methodological* precedent. They modelled academic resilience among 1,885 disadvantaged students in PISA 2022 Türkiye with one label per plausible value, sampling weights and school-grouped cross-validation. ExtraTrees reached a PR-AUC of .332 against .302 for logistic regression. Their target (resilience among the poorest quarter) differs from ours, but their design shows that the survey rules can be followed in an ML pipeline on Turkish data.
 
@@ -103,20 +103,20 @@ von Davier et al. (2009) explain that plausible values are multiple imputations 
 
 *Table 1. ML studies most relevant to ErkenDestek (n.r. = not reported or not retrievable).*
 
-| Study | Data | Target | Best result | Top predictors | Plausible values | Weights | School-grouped CV |
-|---|---|---|---|---|---|---|---|
-| Eren & Niksarlı (2026) | PISA 2022 TR, 7,250 | Below Level 2 | AUC .818 (TabPFN), .812 (XGB), .792 (LR) | Self-efficacy ≈ home possessions | Mean of 10 | No | No |
-| Yıldırım et al. (2026) | PISA 2018 TR, 6,863 | Below Level 2 | RF + 20 features (n.r.) | SES, test difficulty, school stratum | Across PVs | n.r. | No |
-| Yılmaz & Atalay Kabasakal (2025) | PISA 2022 TR, 6,427 | Score | R² .32 (stacking) | ESCS ≫ self-efficacy, discipline | Mean of 10 | Yes | No |
-| Erdoğan & Taştan (2024) | PISA 2018 TR, 3,876 | Score | Boosting best | Programme type, school type, ESCS | PV1 only | n.r. | No |
-| Bezek Güre et al. (2020) | PISA 2015 TR, 4,422 | Score | RF lower error | Anxiety, Turkish ach., mother's educ. | n.r. | n.r. | n.r. |
-| Delprato (2026) | PISA 2022, 10 LatAm countries | Level 1 vs 2 | Stacking | SES, family support | n.r. | n.r. | No |
-| Bernardo et al. (2023) | PISA 2018 PH, 7,145 | Low proficiency | AUC .83 (RF) | Metacognition, belonging, bullying | PV-based | n.r. | No |
-| Bernardo et al. (2022) | PISA 2018 PH, 7,091 | Below Level 1 | F1 .65–.79 (RF) | SES items, truancy, repetition | PV1 | n.r. | No |
-| Huang et al. (2024) | PISA 2022 E. Asia, 34,495 | Score | R² .60 (XGB) | Self-efficacy ≫ ESCS | PV1 | No | No |
-| Djekourmane et al. (2026) | PISA 2022 E. Asia, ~26,700 | Score | R² .57 (XGB) | Self-efficacy ≫ others | Mean of 10 | n.r. | No |
-| Trejo-Macotela et al. (2026) | PISA 2022, 80 systems | Resilience | AUC .94 (CatBoost) | Migration, ESCS, repetition | PV1 | No | No |
-| Erduran et al. (2026) | PISA 2022 TR, 1,885 disadvantaged | Resilience | PR-AUC .332 (ExtraTrees) vs .302 (LR) | n.r. | One model per PV | Yes | Yes |
+| Study | Data | Target | Best result | Top predictors | Survey design (PVs / weights / grouped CV) |
+|---------------|---------------|-----------|--------------------|--------------------|-------------------|
+| Eren & Niksarlı (2026) | PISA 2022 TR, 7,250 | Below Level 2 | AUC .818 (TabPFN), .812 (XGB), .792 (LR) | Self-efficacy ≈ home possessions | Mean of 10 / No / No |
+| Yildirim et al. (2026) | PISA 2018 TR, 6,863 | Below Level 2 | RF + 20 features (n.r.) | SES, test difficulty, school stratum | Across PVs / n.r. / No |
+| Yılmaz & Atalay Kabasakal (2025) | PISA 2022 TR, 6,427 | Score | R² .32 (stacking) | ESCS ≫ self-efficacy, discipline | Mean of 10 / Yes / No |
+| Erdoğan & Taştan (2024) | PISA 2018 TR, 3,876 | Score | Boosting best | Programme type, school type, ESCS | PV1 only / n.r. / No |
+| Bezek Güre et al. (2020) | PISA 2015 TR, 4,422 | Score | RF lower error | Anxiety, Turkish ach., mother's educ. | n.r. / n.r. / n.r. |
+| Delprato (2026) | PISA 2022, 10 LatAm countries | Level 1 vs 2 | Stacking | SES, family support | n.r. / n.r. / No |
+| Bernardo et al. (2023) | PISA 2018 PH, 7,145 | Low proficiency | AUC .83 (RF) | Metacognition, belonging, bullying | PV-based / n.r. / No |
+| Bernardo et al. (2022) | PISA 2018 PH, 7,091 | Below Level 1 | F1 .65–.79 (RF) | SES items, truancy, repetition | PV1 / n.r. / No |
+| Huang et al. (2024) | PISA 2022 E. Asia, 34,495 | Score | R² .60 (XGB) | Self-efficacy ≫ ESCS | PV1 / No / No |
+| Djekourmane et al. (2026) | PISA 2022 E. Asia, ~26,700 | Score | R² .57 (XGB) | Self-efficacy ≫ others | Mean of 10 / n.r. / No |
+| Trejo-Macotela et al. (2026) | PISA 2022, 80 systems | Resilience | AUC .94 (CatBoost) | Migration, ESCS, repetition | PV1 / No / No |
+| Erduran et al. (2026) | PISA 2022 TR, 1,885 disadvantaged | Resilience | PR-AUC .332 (ExtraTrees) vs .302 (LR) | n.r. | One model per PV / Yes / Yes |
 
 ## 4.2 Commonalities
 
@@ -128,7 +128,7 @@ von Davier et al. (2009) explain that plausible values are multiple imputations 
 
 ## 4.3 Differences and contradictions
 
-- **Socio-economic status or self-efficacy?** In Türkiye, socio-economic status or school structure usually ranks first (Erdoğan & Taştan, 2024; Yalçın et al., 2023; Yıldırım et al., 2026; Yılmaz & Atalay Kabasakal, 2025), and Delprato (2026) finds the same at the Level 1/Level 2 boundary in Latin America. In East Asia and across 19 systems, self-efficacy dominates (Djekourmane et al., 2026; Huang et al., 2024; Trejo-Macotela, 2026). Eren and Niksarlı (2026) find a tie. Four explanations fit the evidence. (a) *Context:* Türkiye has early exam-based tracking and large between-school differences, so background and school type carry more signal. (b) *Target location:* near the Level 2 threshold, socio-economic status matters more than across the whole distribution (Yüksel & Kayır, 2026). (c) *Feature coding:* splitting ESCS into its components spreads its credit across several features, while one self-efficacy index keeps its credit together. (d) *Reverse causality:* self-efficacy partly reflects past achievement.
+- **Socio-economic status or self-efficacy?** In Türkiye, socio-economic status or school structure usually ranks first (Erdoğan & Taştan, 2024; Yalçın et al., 2023; Yildirim et al., 2026; Yılmaz & Atalay Kabasakal, 2025), and Delprato (2026) finds the same at the Level 1/Level 2 boundary in Latin America. In East Asia and across 19 systems, self-efficacy dominates (Djekourmane et al., 2026; Huang et al., 2024; Trejo-Macotela, 2026). Eren and Niksarlı (2026) find a tie. Four explanations fit the evidence. (a) *Context:* Türkiye has early exam-based tracking and large between-school differences, so background and school type carry more signal. (b) *Target location:* near the Level 2 threshold, socio-economic status matters more than across the whole distribution (Yüksel & Kayır, 2026). (c) *Feature coding:* splitting ESCS into its components spreads its credit across several features, while one self-efficacy index keeps its credit together. (d) *Reverse causality:* self-efficacy partly reflects past achievement.
 - **Anxiety.** Anxiety is consistently correlated with achievement (r ≈ −.28) and, in Türkiye, was the top predictor in PISA 2015 (Bezek Güre et al., 2020), yet it has almost no importance in PISA 2022 models that also include self-efficacy (Eren & Niksarlı, 2026). The likely reason is that the two indices overlap and importance measures split shared credit. This argues for grouped SHAP values and for a separate malleable-only model.
 - **Teacher support and cognitive activation.** These are positive in multilevel models adjusted for socio-economic status (Liu et al., 2024) but near zero in ML importance, and the cognitive-activation sub-indices can have opposite signs. Their direction must be checked, not assumed.
 - **Gender.** Gender matters little as a predictor (Eren & Niksarlı, 2026; Huang et al., 2024), and in Türkiye the share below Level 2 is similar for boys (38%) and girls (39%) (OECD, 2023c). Yet a model can still treat genders differently (Trejo-Macotela et al., 2026). Low importance is not evidence of fairness.
@@ -137,8 +137,8 @@ von Davier et al. (2009) explain that plausible values are multiple imputations 
 
 *Table 2. What ErkenDestek adds relative to the closest studies.*
 
-| Feature | Eren & Niksarlı (2026) | Yıldırım et al. (2026) | Yılmaz & Atalay Kabasakal (2025) | ErkenDestek |
-|---|---|---|---|---|
+| Feature | Eren & Niksarlı (2026) | Yildirim et al. (2026) | Yılmaz & Atalay Kabasakal (2025) | ErkenDestek |
+|----------------------------|------------------|------------------|------------------|------------------|
 | PISA 2022 Türkiye | Yes | No (2018) | Yes | Yes |
 | Binary SDG 4.1.1 target | Yes | Yes | No | Yes |
 | One model per plausible value | No (mean) | Yes | No (mean) | Yes |
@@ -161,7 +161,7 @@ von Davier et al. (2009) explain that plausible values are multiple imputations 
 4. Most studies break the statistical rules of large-scale assessment data. Few check fairness, and none deploy a usable tool.
 5. SHAP explains a model, not the world. Every finding about malleable factors is an association, not a causal effect.
 
-**Why our research is important.** Close to four in ten 15-year-olds in Türkiye are below the SDG minimum in mathematics. Knowing who they are and which school-level conditions accompany their risk can help guidance services and school leaders decide where to focus. It also helps policy makers judge how much of the gap schools can address and how much requires broader social policy.
+**Why our research is important.** Close to four in ten 15-year-old students in Türkiye are below the SDG minimum in mathematics. Knowing who they are and which school-level conditions accompany their risk can help guidance services and school leaders decide where to focus. It also helps policy makers judge how much of the gap schools can address and how much requires broader social policy.
 
 **How ErkenDestek contributes.** Because the task itself is not new, our contribution is methodological, interpretive and practical:
 
@@ -208,13 +208,13 @@ Djekourmane, D., Zhang, W., Aziku, M., Wu, D., & Zhang, Y. (2026). Using machine
 
 Dong, X., & Hu, J. (2019). An exploration of impact factors influencing students' reading literacy in Singapore with machine learning approaches. *International Journal of English Linguistics, 9*(5), 52–65. https://doi.org/10.5539/ijel.v9n5p52
 
-El Jihaoui, M., Abra, O. E. K., & Mansouri, K. (2026). Towards a fair and transparent early warning system for identifying students at risk of academic failure. *Frontiers in Education, 11*, Article 1878686. https://doi.org/10.3389/feduc.2026.1878686
-
-Erduran, M., Kuzu Demir, E. B., & Demir, K. (2026). Explainable machine learning analysis of academic resilience among disadvantaged students in Türkiye using Programme for International Student Assessment 2022 data. *Discover Education, 5*, Article 825. https://doi.org/10.1007/s44217-026-02089-2
-
 Eğitim Reformu Girişimi [ERG]. (2023, December 8). *Bir bakışta PISA 2022*. https://www.egitimreformugirisimi.org/bir-bakista-pisa-2022/
 
+El Jihaoui, M., Abra, O. E. K., & Mansouri, K. (2026). Towards a fair and transparent early warning system for identifying students at risk of academic failure. *Frontiers in Education, 11*, Article 1878686. https://doi.org/10.3389/feduc.2026.1878686
+
 Erdoğan, S., & Taştan, H. (2024). Predicting student achievement via machine learning: Evidence from Turkish subset of PISA. *Yildiz Social Science Review, 10*(1), 7–27. https://doi.org/10.51803/yssr.1461030
+
+Erduran, M., Kuzu Demir, E. B., & Demir, K. (2026). Explainable machine learning analysis of academic resilience among disadvantaged students in Türkiye using Programme for International Student Assessment 2022 data. *Discover Education, 5*, Article 825. https://doi.org/10.1007/s44217-026-02089-2
 
 Eren, B., & Niksarlı, T. (2026). Benchmarking and interpreting a tabular foundation model for PISA 2022 mathematical literacy. *International Journal of Assessment Tools in Education, 13*(3), 957–977. https://doi.org/10.21449/ijate.1856645
 

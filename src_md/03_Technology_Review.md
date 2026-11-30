@@ -1,7 +1,7 @@
 ---
 title: "ErkenDestek — Technology Review"
 subtitle: "Tools for an explainable, fair and deployable at-risk model on PISA 2022 Türkiye data"
-author: "Group 15 · [Name Surname], [Name Surname], [Name Surname], [Name Surname] · Samsung Innovation Campus, AI Course, SDG 4 Capstone"
+author: "Group 15 · Semih Bekdaş, Umut Çağlar Çelik, Efe Kağan Önem · Samsung Innovation Campus, AI Course, SDG 4 Capstone"
 date: "30 November 2026"
 ---
 
@@ -20,7 +20,7 @@ ErkenDestek builds a classifier that flags 15-year-olds in Türkiye who are like
 
 Choosing tools that handle these issues, and knowing where they fall short, decides whether the project produces trustworthy results.
 
-**Relevance to the project goal.** The review answers four practical questions for a team of four students with laptops, free Google Colab, zero budget and eight weeks:
+**Relevance to the project goal.** The review answers four practical questions for a team of three students with laptops, free Google Colab, zero budget and eight weeks:
 
 1. Which tools should we use at each layer?
 2. Which alternatives did we reject, and why?
@@ -95,8 +95,8 @@ Several Python frameworks turn a model into an interactive web app:
 
 For hosting, there are four main options in late 2026:
 
-- **Hugging Face Spaces.** Spaces still offer free "CPU Basic" hardware (2 vCPU, 16 GB RAM; the app sleeps after 48 hours without visitors). However, the built-in Streamlit option was removed on 30 April 2025, so Streamlit apps now need the Docker template. Since mid-2026, the official documentation says that "Gradio and Docker Spaces run on compute and require a paid plan to create". Only static Spaces stay free for everyone, plus up to two Gradio Spaces on ZeroGPU for free accounts in good standing.
-- **Streamlit Community Cloud.** Free deployment from a GitHub repository (about 2.7 GB RAM; apps sleep after 12 hours without traffic).
+- **Hugging Face Spaces.** Spaces still offer free "CPU Basic" hardware (2 vCPU, 16 GB RAM; the app sleeps after 48 hours without visitors). However, the built-in Streamlit option was removed on 30 April 2025, so Streamlit apps now need the Docker template. Since mid-2026, the official documentation says that "Gradio and Docker Spaces run on compute and require a paid plan to create". Only static Spaces stay free for everyone, plus up to two Gradio Spaces on ZeroGPU for free accounts in good standing (Hugging Face, 2026).
+- **Streamlit Community Cloud.** Free deployment from a GitHub repository (about 2.7 GB RAM; apps sleep after 12 hours without traffic) (Streamlit, 2026).
 - **stlite.** Runs Streamlit entirely in the browser through WebAssembly (Pyodide), so it can be served from a free static Space or GitHub Pages.
 - **Posit Connect Cloud.** Hosts Streamlit, Dash and Shiny apps on a free plan.
 
@@ -107,7 +107,7 @@ Development runs on **Google Colab** (free; the 2026.01 runtime uses Python 3.12
 *Table 1. Project challenges and the tools that address them.*
 
 | Challenge in ErkenDestek | Tool(s) | How it helps |
-|---|---|---|
+|----------------------------------|------------------------------|------------------------------------|
 | Read a 2.1 GB international SPSS file and keep Türkiye | pyreadstat + pandas + Parquet | Column selection and missing-code handling; the working file shrinks to 2.3 MB |
 | Correct population figures (e.g. "38.7% below Level 2") with standard errors | Our own Python function (Fay BRR + Rubin's rules); one planned cross-check in R `intsvy`/`Rrepest` | Already reproduces the official OECD mean (453.15, SE 1.59) exactly |
 | Label differs across 10 plausible values for 31.6% of students | Custom loop over PVs around any scikit-learn-compatible model | One model and one evaluation per PV; report mean and range |
@@ -128,15 +128,15 @@ Our own preliminary analysis supports these choices. With school-grouped cross-v
 *Table 2. Model families compared (suitability for ErkenDestek on a 1–5 scale).*
 
 | Tool | Cost / licence | Ease of use | Scalability | Performance on our type of data | Main weakness for us | Suitability |
-|---|---|---|---|---|---|---|
+|--------------|------------|----------|-----------|--------------------|---------------------|------------|
 | Logistic regression (scikit-learn) | Free, BSD-3 | Very high | High | Strong baseline (our check: AUC 0.825 with all features) | Needs imputation and scaling; misses non-linearity | 5 (baseline) |
 | Random forest (scikit-learn) | Free, BSD-3 | High | Medium | Good; usually slightly below boosting | Larger models; importance biased with correlated features (Strobl et al., 2007) | 4 |
 | XGBoost | Free, Apache-2.0 | Medium | High (GPU) | State of the art on medium tabular data | Many hyperparameters; needs Python ≥ 3.12 | 5 |
 | LightGBM | Free, MIT | Medium | Very high | State of the art; very fast | Leaf-wise growth overfits small data unless constrained | 5 |
 | CatBoost | Free, Apache-2.0 | High (good defaults) | High | Strong, robust | Main advantage (categoricals) matters little for numeric PISA indices | 4 |
-| MLP (scikit-learn) | Free, BSD-3 | High | Medium | Usually trails boosting on tables | No dropout or embeddings; needs scaling | 4 (course requirement) |
+| MLP (scikit-learn) | Free, BSD-3 | High | Medium | Usually trails boosting on tables | No dropout or embeddings; needs scaling | 4 (required) |
 | TabNet / FT-Transformer | Free | Low | Needs GPU | No consistent advantage over boosting | Slowed maintenance (TabNet); overkill for 7,000 rows | 2 |
-| TabPFN | Code free; newer weights non-commercial | High (no training) | GPU recommended | Best on ≤10,000 rows in its own benchmark; on PISA 2022 Türkiye, AUC .818 vs .812 for XGBoost (n.s.) | Licence; GPU; no sample-weight support in released models; expensive explanations | 3 (optional benchmark) |
+| TabPFN | Code free; newer weights non-commercial | High (no training) | GPU advised | Best on ≤10,000 rows in its own benchmark; on PISA 2022 Türkiye, AUC .818 vs .812 for XGBoost (n.s.) | Licence; GPU; no sample-weight support in released models; expensive explanations | 3 (optional) |
 
 **What the benchmark evidence says.**
 
@@ -153,7 +153,7 @@ We therefore make XGBoost and LightGBM the main models, keep logistic regression
 *Table 3. Supporting tools compared.*
 
 | Tool | Purpose | Cost / licence | Ease of use | Maintenance | Main weakness | Suitability |
-|---|---|---|---|---|---|---|
+|---------------|---------------|------------|-----------|--------------|---------------------|------------|
 | SHAP (TreeExplainer) | Local and global explanations | Free, MIT | High | Very active (Oct 2026) | Splits credit among correlated features; not causal | 5 |
 | Permutation importance / PDP / ICE | Global checks, what-if curves | Free (scikit-learn) | High | Active | Unreliable with correlated features | 4 |
 | EBM (InterpretML) | Glass-box comparison model | Free, MIT | High | Active | Sometimes slightly less accurate | 4 |
@@ -161,9 +161,9 @@ We therefore make XGBoost and LightGBM the main models, keep logistic regression
 | LIME | Local surrogates | Free, BSD-2 | Medium | No release since 2020 | Unstable explanations | 2 |
 | Fairlearn | Group metrics, mitigation | Free, MIT | High | Active (Oct 2026) | Mitigation can cost accuracy | 5 |
 | AIF360 | Broad fairness toolkit | Free, Apache-2.0 | Medium–low | Last release Apr 2024 | Heavier data structures | 3 |
-| Optuna | Hyperparameter search | Free, MIT | High | Active (Nov 2026) | Can overfit cross-validation without a held-out set | 5 |
+| Optuna | Model tuning | Free, MIT | High | Active (Nov 2026) | Can overfit cross-validation without a held-out set | 5 |
 | Own Python BRR + Rubin function | Population statistics with PVs | Free | Medium (must be written and tested) | — | Must be validated once | 5 |
-| R intsvy / Rrepest | Reference PISA estimates | Free, GPL-2 / MIT | Medium (R) | 2024 / Jun 2026 | Separate language | 4 (validation) |
+| R intsvy / Rrepest | Reference PISA estimates | Free, GPL-2 / MIT | Medium (R) | 2024 / Jun 2026 | Separate language | 4 (check) |
 | IEA IDB Analyzer | Official GUI tool | Free | High (GUI) | v5.0 | Windows only; outside the Python pipeline | 2 |
 
 ## 4.3 Dashboard and hosting
@@ -171,7 +171,7 @@ We therefore make XGBoost and LightGBM the main models, keep logistic regression
 *Table 4. App frameworks and hosting compared.*
 
 | Option | Cost | Ease of use | Scalability | Fit with what-if sliders + SHAP | Status / limits (Nov 2026) | Suitability |
-|---|---|---|---|---|---|---|
+|---------------|------------|------------|-------------|------------------|------------------|------------|
 | Streamlit | Free, Apache-2.0 | Very high | Moderate | Excellent (`st.slider`, cached model, plots) | Active (v1.67, Nov 2026) | 5 |
 | Gradio | Free, Apache-2.0 | Very high | Moderate (queueing) | Good, weaker for multi-page dashboards | Active | 3 |
 | Plotly Dash | Free, MIT | Medium–low | High | Excellent but verbose | Active | 3 |
@@ -188,7 +188,7 @@ We therefore make XGBoost and LightGBM the main models, keep logistic regression
 ## 5.1 The same tools on PISA and TIMSS
 
 - **Eren and Niksarlı (2026)** classified all 7,250 PISA 2022 Türkiye students as below or above Level 2 with TabPFN, XGBoost, LightGBM, random forests, stacking and logistic regression. TabPFN reached AUC .818 and XGBoost .812; logistic regression trailed by only .026. This is the direct benchmark for our model.
-- **Yıldırım et al. (2026)** used Boruta and mutual-information feature selection, random forests and conditional SHAP, PDP, ICE and ALE plots for the same binary target on PISA 2018 Türkiye. Twenty selected features performed as well as all 62.
+- **Yildirim et al. (2026)** used Boruta and mutual-information feature selection, random forests and conditional SHAP, PDP, ICE and ALE plots for the same binary target on PISA 2018 Türkiye. Twenty selected features performed as well as all 62.
 - **Huang et al. (2024)** combined XGBoost and TreeSHAP (beeswarm, dependence, waterfall and force plots) on 34,495 East Asian students in PISA 2022 (R² = .60), a good template for reporting SHAP results.
 - **Trejo-Macotela et al. (2026)** trained logistic regression, random forests, XGBoost, LightGBM and CatBoost on all PISA 2022 students and audited fairness. CatBoost reached AUC .94, and a demographic-parity ratio of 1.40 between boys and girls revealed bias despite gender's low importance. This shows why a fairness tool belongs in the stack.
 - **Delprato (2026)** explained a stacking model with SHAP for Level 1 versus Level 2 classification in ten Latin American countries.
@@ -200,7 +200,7 @@ We therefore make XGBoost and LightGBM the main models, keep logistic regression
 - **Purdue Course Signals.** Traffic-light alerts were built from grades, effort and prior academic data (Arnold & Pistilli, 2012). Its claimed retention gains were later criticized as a selection effect, a reminder not to make causal claims from observational data (Straumsheim, 2013).
 - **Chicago Freshman On-Track indicator.** A transparent rule (enough credits and at most one core-course failure in grade 9) predicted graduation better than test scores or background (Allensworth & Easton, 2005). It shows that a simple, transparent model can rival complex ones, which is the role of our logistic baseline.
 - **Georgia State University GPS Advising.** Daily monitoring against hundreds of risk flags was paired with 42 additional advisers. Most of the cost was staff, not software (NPR, 2016). Prediction only helps if someone acts on it.
-- **Türkiye, MEB.** The Ministry ran an early-warning component in the ODAP project in 2022–2024 (50 pilot schools in 14 provinces), which focused on attendance and dropout. A system under the EKİP attendance programme is being piloted in 75 schools in 15 provinces. Public sources do not show whether these systems use machine learning. ErkenDestek is a research prototype on anonymous PISA data, not an operational tool.
+- **Türkiye, MEB.** In 2022 the Ministry announced an early-warning and tracking system for students at risk of dropping out (MEB, 2022). Its ODAP project (2022–2024, 50 pilot schools in 14 provinces) included early-warning work on attendance and dropout (MEB OGM, n.d.), and news reports describe a further pilot under the EKİP attendance programme. Public sources do not show whether these systems use machine learning. ErkenDestek is a research prototype on anonymous PISA data, not an operational tool.
 
 ## 5.3 SHAP and Streamlit in decision-support apps
 
@@ -215,7 +215,7 @@ We found no deployed public SHAP dashboard for PISA data. This is part of the ga
 *Table 5. Limitations of the tools and the customizations we will build.*
 
 | # | Gap | Why it matters | Customization in ErkenDestek |
-|---|---|---|---|
+|-----|-------------------------|------------------------------|----------------------------------------|
 | 1 | No ML library understands plausible values | The label changes across PVs for 31.6% of students | Loop over the ten PVs; report mean and range of every metric; final model = average of the ten PV-specific models' predicted probabilities |
 | 2 | Survey weights are not automatic | Unweighted metrics describe the sample, not Türkiye's students | Pass `W_FSTUWT` as `sample_weight` to training (as a sensitivity check) and to every metric; compare weighted and unweighted training |
 | 3 | No Python package for PISA standard errors | Population claims need uncertainty | Our own Fay-BRR + Rubin function (already written and checked against official figures); one cross-check in R `intsvy` |
@@ -247,7 +247,7 @@ We found no deployed public SHAP dashboard for PISA data. This is part of the ga
 *Table 6. Recommended technology stack.*
 
 | Layer | Primary choice | Backup / optional |
-|---|---|---|
+|------------------------|------------------------------------------|----------------------------------|
 | Data access | pyreadstat 1.3.8, pandas 3.1, Parquet (pyarrow) | — |
 | Survey statistics | Own Fay-BRR + Rubin function | R intsvy / Rrepest for validation |
 | Models | scikit-learn 1.9.1 (logistic regression, random forest, MLP), XGBoost 3.4.1, LightGBM 4.7.0 | CatBoost 1.2.10; TabPFN (benchmark only) |
@@ -281,11 +281,11 @@ Delprato, M. (2026). Identifying the post-pandemic determinants of low performin
 
 Djekourmane, D., Zhang, W., Aziku, M., Wu, D., & Zhang, Y. (2026). Using machine learning to predict student mathematics performance in six East Asian countries: Evidence from PISA 2022. *Frontiers in Psychology, 17*, Article 1840049. https://doi.org/10.3389/fpsyg.2026.1840049
 
+Erduran, M., Kuzu Demir, E. B., & Demir, K. (2026). Explainable machine learning analysis of academic resilience among disadvantaged students in Türkiye using Programme for International Student Assessment 2022 data. *Discover Education, 5*, Article 825. https://doi.org/10.1007/s44217-026-02089-2
+
 Eren, B., & Niksarlı, T. (2026). Benchmarking and interpreting a tabular foundation model for PISA 2022 mathematical literacy. *International Journal of Assessment Tools in Education, 13*(3), 957–977. https://doi.org/10.21449/ijate.1856645
 
 Erickson, N., Purucker, L., Tschalzev, A., Holzmüller, D., Desai, P. M., Salinas, D., & Hutter, F. (2025). TabArena: A living benchmark for machine learning on tabular data. In *Advances in Neural Information Processing Systems 38* (Datasets and Benchmarks Track). https://arxiv.org/abs/2506.16791
-
-Erduran, M., Kuzu Demir, E. B., & Demir, K. (2026). Explainable machine learning analysis of academic resilience among disadvantaged students in Türkiye using Programme for International Student Assessment 2022 data. *Discover Education, 5*, Article 825. https://doi.org/10.1007/s44217-026-02089-2
 
 Fabrizzio, G. C., Erdmann, A. L., & Oliveira, L. M. (2023). Web app for prediction of hospitalisation in intensive care unit by covid-19. *Revista Brasileira de Enfermagem, 76*(6), e20220740. https://doi.org/10.1590/0034-7167-2022-0740
 
@@ -328,6 +328,8 @@ Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model p
 McElfresh, D., Khandagale, S., Valverde, J., Prasad C, V., Feuer, B., Hegde, C., Ramakrishnan, G., Goldblum, M., & White, C. (2023). When do neural nets outperform boosted trees on tabular data? In *Advances in Neural Information Processing Systems 36* (Datasets and Benchmarks Track). https://arxiv.org/abs/2305.02997
 
 Millî Eğitim Bakanlığı [MEB]. (2022, December 16). *Bakan Özer: Erken uyarı ve takip sistemiyle kayıt dışı öğrenci kalmayacak*. https://www.meb.gov.tr/bakan-ozer-erken-uyari-ve-takip-sistemiyle-kayit-disi-ogrenci-kalmayacak/haber/28490/tr
+
+Millî Eğitim Bakanlığı Ortaöğretim Genel Müdürlüğü [MEB OGM]. (n.d.). *Ortaöğretimde devam ve okullaşma oranlarının artırılması teknik destek projesi (ODAP)*. https://ogm.meb.gov.tr/www/ortaogretimde-devam-ve-okullasma-oranlarinin-artirilmasi-teknik-destek-projesi/icerik/2392
 
 Mirazchiyski, P. V. (2021). RALSA: The R analyzer for large-scale assessments. *Large-scale Assessments in Education, 9*, 21. https://doi.org/10.1186/s40536-021-00114-4
 

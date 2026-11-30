@@ -1,7 +1,7 @@
 ---
 title: "ErkenDestek — Data Research"
 subtitle: "Exploring PISA 2022 Türkiye data for predicting below-minimum mathematics proficiency (SDG 4.1.1)"
-author: "Group 15 · [Name Surname], [Name Surname], [Name Surname], [Name Surname] · Samsung Innovation Campus, AI Course, SDG 4 Capstone"
+author: "Group 15 · Semih Bekdaş, Umut Çağlar Çelik, Efe Kağan Önem · Samsung Innovation Campus, AI Course, SDG 4 Capstone"
 date: "30 November 2026"
 ---
 
@@ -43,8 +43,8 @@ The report moves from the data to the findings:
 *Table 1. Main dataset at a glance.*
 
 | Item | Value |
-|---|---|
-| Source | OECD, PISA 2022 Database, public-use files (OECD, 2023d). https://www.oecd.org/en/data/datasets/pisa-2022-database.html |
+|----------------------|------------------------------------------------------------------------------|
+| Source | OECD, PISA 2022 Database, public-use files (OECD, 2023c). https://www.oecd.org/en/data/datasets/pisa-2022-database.html |
 | Files used | Student questionnaire `CY08MSP_STU_QQQ.SAV`; school questionnaire `CY08MSP_SCH_QQQ.SAV` |
 | Format | SPSS `.sav` (also available as SAS); tabular, with variable labels and user-defined missing codes |
 | Size (all countries) | Student file: 682 MB zip, 2.1 GB uncompressed, **613,744 students × 1,278 variables**. School file: 19.7 MB, **21,629 schools × 431 variables** |
@@ -53,7 +53,7 @@ The report moves from the data to the findings:
 | Population represented | 933,402 15-year-olds (sum of weights); Coverage Index 3 = 0.737, i.e. 74% of all 15-year-olds in Türkiye (OECD, 2024) |
 | Our working file | `data/pisa2022_tur.parquet`: 7,250 rows × 152 columns (IDs, 10 PVs, final and 80 replicate weights, 43 student variables, 14 school variables); 2.3 MB |
 | Licence | PISA public-use-file terms: free for research use, but the data "must not be distributed, disclosed, or made available to any third party"; only aggregated results that do not identify students or schools may be published; re-identification is prohibited; the OECD must be acknowledged as "Programme for International Student Assessment (PISA), Organisation for Economic Co-operation and Development (OECD), Paris" (OECD, n.d.). We therefore keep all microdata, including our Türkiye subset, out of the public repository and the web app |
-| Personal data | None. IDs are anonymous and PISA nulls personally identifiable fields before release (OECD, 2024). The analysis uses no personal data under KVKK (Law No. 6698) |
+| Personal data | None. IDs are anonymous and PISA nulls personally identifiable fields before release (OECD, 2024). The analysis uses no personal data under the Turkish data-protection law KVKK (Kişisel Verilerin Korunması Kanunu, 2016) |
 
 **Sampling design.** PISA used a two-stage sample in Türkiye. Schools were drawn by stratified random sampling within 36 explicit strata (school type by performance band), and then about 42 students were drawn at random within each school. The median number of tested students per school in our file is 40 (range 2–42). School and student response rates were 99.4% and 98.0% (OECD, 2024).
 
@@ -71,12 +71,12 @@ The report moves from the data to the findings:
 
 ## 3.2 Variables selected
 
-We selected 43 student-level variables and 14 school-level variables, grouped by whether a school can influence them. Variable names, labels and scale directions come from the PISA 2022 codebook and technical report (OECD, 2023d, 2024).
+We selected 43 student-level variables and 14 school-level variables, grouped by whether a school can influence them. Variable names, labels and scale directions come from the PISA 2022 codebook and technical report (OECD, 2023c, 2024).
 
 *Table 3. Candidate features (selection).*
 
 | Group | Variables | Meaning and direction |
-|---|---|---|
+|--------------------|----------------------------------------|----------------------------------------|
 | Non-malleable background | ESCS, HOMEPOS, HISEI, PAREDINT; ST004D01T (gender); ST001D01T (grade); ISCEDP (general vs vocational programme); REPEAT; IMMIG; AGE | Higher ESCS, HOMEPOS, HISEI, PAREDINT = more advantaged. ESCS is a composite of HISEI, PAREDINT and HOMEPOS |
 | Malleable: school and classroom | DISCLIM, TEACHSUP, COGACRCO, COGACMCO, EXPOFA, EXPO21ST, BELONG, BULLIED, FEELSAFE, RELATST, SCHRISK, FAMCON | Higher DISCLIM = *better* climate (fewer disruptions); higher BULLIED and SCHRISK = unfavourable; others: higher = more of the named construct |
 | Malleable: student | ANXMAT, MATHEFF, MATHEF21, MATHPERS, GROSAGR, PERSEVAGR, CURIOAGR, SKIPPING, TARDYSD, STUDYHMW, MATHPREF, MATHEASE, MATHMOT, SDLEFF | Higher ANXMAT = more anxiety; SKIPPING = 1 if a class or day was skipped in the last two weeks; TARDYSD 0–2 lateness; others: higher = more |
@@ -88,7 +88,7 @@ We selected 43 student-level variables and 14 school-level variables, grouped by
 - **It measures our target directly.** UNESCO aligns PISA mathematics Level 2 with the minimum proficiency level used to report SDG 4.1.1(c). Our label is therefore a student-level version of that PISA-based proxy, not the official population indicator. In Türkiye, 94% of PISA students are already in grade 10, and the official UIS series for Türkiye used TIMSS grade 8 until 2023 and PISA from 2025 (see Table 4).
 - **It has the predictors we need at student level.** Background, attitudes, classroom climate and school characteristics are all measured for the same students.
 - **It is representative.** The weighted sample represents 74% of Türkiye's 15-year-olds, with high response rates.
-- **It is free, anonymous and well documented.** There are no licensing or privacy obstacles, and the technical report documents every index.
+- **It is free, anonymous and well documented.** Research use is free (only redistributing the microdata is forbidden), there are no privacy obstacles, and the technical report documents every index.
 - **Mathematics was the major domain in 2022.** The mathematics questionnaire scales (anxiety, self-efficacy, classroom practices) are richest in this cycle.
 
 ## 3.4 Complementary datasets
@@ -96,13 +96,13 @@ We selected 43 student-level variables and 14 school-level variables, grouped by
 *Table 4. Other datasets considered.*
 
 | Dataset | Source, format, size | Use for ErkenDestek |
-|---|---|---|
+|------------------|-------------------------------------|---------------------------------------------|
 | **PISA 2025** | OECD, released 8 Sep 2026; SPSS, student file 2.2 GB. Türkiye: 7,702 students, 203 schools; mathematics mean 462 (OECD 463); 64% at Level 2 or above (OECD, 2026; MEB, 2026) | Best candidate for **temporal validation**: does a model trained on 2022 still work on 2025? Secondary because mathematics is a minor domain in 2025 and some indices differ |
 | PISA 2018 | OECD; SPSS, 1.9 GB. Türkiye: 6,890 students, 186 schools; 63% at Level 2 or above | Robustness check of patterns; reading was the major domain and indices differ |
 | TIMSS 2019 / 2023 | IEA; SPSS/SAS. Türkiye grade 8 mathematics 496 (2019) and 509 (2023) (Mullis et al., 2020; von Davier et al., 2024) | Different grades and benchmarks, cannot be linked to PISA students. TIMSS 2023 Türkiye results are not comparable with earlier cycles because earthquake-related exclusions exceeded 10% |
 | UNESCO UIS SDG 4.1.1 | UIS Data API; country-year aggregates | Shows the official series: Türkiye's value came from TIMSS until 2023 ("TIMSS over PISA was chosen by the country"), and from PISA from 2025 (64.29%) (UNESCO UIS, 2026). No student-level data |
 | MEB statistics and LGS reports | MEB; PDF/Excel aggregates | Context (e.g. 39.5% of upper-secondary students are in vocational programmes in 2025–26). Individual results are not public |
-| World Bank learning poverty | WDI indicator SE.LPV.PRIM | Türkiye 18.5% (2021, reading at age 10). Context only |
+| World Bank learning poverty | WDI indicator SE.LPV.PRIM | Türkiye 18.5% (2021, reading at age 10) (World Bank, 2026). Context only |
 
 ## 3.5 Processing pipeline
 
@@ -120,7 +120,7 @@ The scripts are `analysis/eda_pisa2022_tur.py`, `analysis/sensitivity_check.py` 
 *Table 5. Headline statistics: our estimates compared with the official figures.*
 
 | Statistic | Our estimate (SE) | Official figure |
-|---|---|---|
+|----------------------------------------|----------------------------|--------------------------------|
 | Mean mathematics score, Türkiye | 453.15 (1.59) | 453.15 (1.59) (OECD, 2024) |
 | Standard deviation of scores | 89.8 | — |
 | **Share below Level 2, Türkiye** | **38.7% (0.95)** | 61.3% at Level 2+, i.e. 38.7% below (MEB, 2023) |
@@ -129,7 +129,7 @@ The scripts are `analysis/eda_pisa2022_tur.py`, `analysis/sensitivity_check.py` 
 | Rank by mean mathematics score | 39th of 80 systems; 32nd of 37 OECD countries | 39th of 81 (MEB, 2023) |
 | Unweighted share below Level 2 in the sample | 39.0% | — |
 
-![Figure 1. Distribution of students across mathematics proficiency levels, Türkiye vs OECD average.](../figures/fig1_proficiency_levels.png){width=100%}
+![Figure 1. Distribution of students across mathematics proficiency levels, Türkiye vs OECD average.](../figures/fig1_proficiency_levels.png){width=85%}
 
 **Insights.**
 
@@ -137,14 +137,14 @@ The scripts are `analysis/eda_pisa2022_tur.py`, `analysis/sensitivity_check.py` 
 - **The class balance is moderate.** A positive rate of about 39% is imbalanced but not extreme. Accuracy is still misleading as a metric, and recall, F1 and ROC-AUC are appropriate.
 - **The labels are uncertain for many students.** 23.1% of students are below 420.07 on all ten PVs and 45.3% on none. For the remaining **31.6%**, the label changes between PVs. Nearly a third of the sample sits close enough to the threshold that measurement uncertainty decides the label. This is the strongest argument for training on all ten PVs instead of averaging them, and for presenting the tool's output as a risk probability rather than a verdict.
 
-![Figure 2. Weighted distribution of mathematics scores (all ten PVs pooled) with the Level 2 threshold.](../figures/fig2_score_distribution.png){width=100%}
+![Figure 2. Weighted distribution of mathematics scores (all ten PVs pooled) with the Level 2 threshold.](../figures/fig2_score_distribution.png){width=85%}
 
 ## 4.2 Who is at risk?
 
 *Table 6. Share below Level 2 by group (weighted, 10 PVs; SE in parentheses).*
 
 | Group | Share of population | Share below Level 2 | Mean score |
-|---|---|---|---|
+|----------------------------------------|--------------------|-------------------------|---------------|
 | ESCS quartile 1 (lowest) | 25% | **53.3% (1.9)** | 420 |
 | ESCS quartile 2 | 25% | 43.7% (1.5) | 438 |
 | ESCS quartile 3 | 25% | 37.4% (1.7) | 453 |
@@ -164,7 +164,7 @@ The scripts are `analysis/eda_pisa2022_tur.py`, `analysis/sensitivity_check.py` 
 
 - **Programme type is the sharpest divide.** Two in three students in vocational programmes are below Level 2, against fewer than one in three in general programmes. Vocational students are a quarter of the population but **44% of all at-risk students**. Because students are placed into programmes by exam results, programme type partly reflects prior achievement. It is a strong predictor, but not a cause and not something a teacher can change.
 - **A steep socio-economic gradient.** Risk falls from 53% in the lowest ESCS quartile to 20% in the highest. The lowest quartile holds 34% of at-risk students. Türkiye's ESCS distribution is low by international standards (weighted mean −1.19 on the OECD scale).
-- **No gender gap at the threshold.** Girls (39.4%) and boys (38.0%) are equally likely to be below Level 2, in line with OECD (2023c). This makes gender a useful *fairness* axis: there is no base-rate difference to justify different error rates.
+- **No gender gap at the threshold.** Girls (39.4%) and boys (38.0%) are equally likely to be below Level 2, in line with OECD (2023b). This makes gender a useful *fairness* axis: there is no base-rate difference to justify different error rates.
 - **Sector and location differences are small and uncertain.** Private-school students are not better off (42.8% vs 37.9%; the difference is within the confidence intervals). Students in towns have higher risk than those in large cities, but the confidence intervals overlap.
 
 ## 4.3 Which features separate at-risk students?
@@ -174,7 +174,7 @@ For each candidate feature we computed the weighted correlation with the mathema
 *Table 7. Strongest and weakest associations (weighted, averaged over 10 PVs).*
 
 | Feature | Group | r with score | d (at-risk − not) |
-|---|---|---|---|
+|--------------------------------------------|------------------------|--------------|------------------|
 | HOMEPOS (home possessions) | Non-malleable | .41 | −0.71 |
 | MATHEFF (mathematics self-efficacy) | Malleable (student) | .40 | −0.65 |
 | ESCS | Non-malleable | .35 | −0.56 |
@@ -212,13 +212,13 @@ For each candidate feature we computed the weighted correlation with the mathema
 
 ## 4.5 Structure: clustering and correlations
 
-![Figure 6. Distribution of school-level shares of students below Level 2 (196 schools).](../figures/fig7_school_risk.png){width=100%}
+![Figure 6. Distribution of school-level shares of students below Level 2 (196 schools).](../figures/fig7_school_risk.png){width=85%}
 
 - **Risk is concentrated in schools.** The intraclass correlation of the mathematics score is **0.57**, meaning 57% of score variance lies between schools; MEB (2023) reports 55% from the official analysis, against 32% across the OECD. For the binary risk label the intraclass correlation is 0.36. In 22% of schools fewer than 10% of sampled students are below Level 2; in 17% of schools more than 75% are.
 - **Implication for validation.** Students from the same school must never appear in both training and test data, otherwise the model can "recognize" schools. We will use school-grouped splits (`GroupKFold`, groups = `CNTSCHID`).
 - **Multicollinearity is limited but real.** ESCS and HOMEPOS correlate at r = .76 (HOMEPOS is a component of ESCS), MATHEFF and MATHPERS at .42, and MATHEFF and ANXMAT at −.33. Including ESCS together with its components would split SHAP credit arbitrarily, so we will use either ESCS or its components, and group correlated affective indices when computing SHAP values.
 
-![Figure 7. Weighted correlations among key indices.](../figures/fig6_correlations.png){width=100%}
+![Figure 7. Weighted correlations among key indices.](../figures/fig6_correlations.png){width=85%}
 
 ## 4.6 Preliminary signal check
 
@@ -227,14 +227,14 @@ To answer RQ3 before the main modelling phase, we trained two untuned models on 
 *Table 8. Out-of-fold ROC-AUC (mean over 10 PVs; min–max in brackets).*
 
 | Feature set | Logistic regression | Histogram gradient boosting |
-|---|---|---|
+|------------------------------------|--------------------------------|--------------------------------|
 | C: ESCS only (1 feature) | 0.654 [0.649–0.660] | 0.633 [0.626–0.639] |
 | B: malleable only (26 features) | 0.735 [0.730–0.741] | 0.779 [0.771–0.784] |
 | A: all (44 features) | 0.825 [0.820–0.829] | **0.841** [0.835–0.844] |
 
 *Sensitivity checks (gradient boosting):* B without FAMCON 0.771; B without FAMCON and the two self-efficacy indices 0.736; A without programme type and school sector 0.826.
 
-![Figure 8. Preliminary signal check: ROC-AUC by feature set and model.](../figures/fig8_feasibility_auc.png){width=100%}
+![Figure 8. Preliminary signal check: ROC-AUC by feature set and model.](../figures/fig8_feasibility_auc.png){width=85%}
 
 **Insights.**
 
@@ -266,7 +266,7 @@ To answer RQ3 before the main modelling phase, we trained two untuned models on 
 - We plan PISA 2025 as a temporal validation set.
 - We keep all microdata, including the Türkiye subset, out of the public GitHub repository and the web app, as the PISA terms of use require; only aggregated results are published.
 
-We also corrected one claim from our proposal: the "one in five students lacks basic proficiency" figure from ERG refers to students below Level 2 in *all three* domains (18.5%), not to mathematics. The mathematics figure is 38.7%.
+We also corrected one claim from our proposal: the "one in five students lacks basic proficiency" figure refers to students below Level 2 in *all three* domains (18.5%), not to mathematics (ERG, 2023). The mathematics figure is 38.7%.
 
 # References
 
@@ -286,9 +286,9 @@ OECD. (2009). *PISA data analysis manual: SPSS* (2nd ed.). OECD Publishing. http
 
 OECD. (2023a). *PISA 2022 results (Volume I): The state of learning and equity in education*. OECD Publishing. https://doi.org/10.1787/53f23881-en
 
-OECD. (2023c). *PISA 2022 results (Volume I and II) – Country notes: Türkiye*. OECD Publishing. https://www.oecd.org/en/publications/pisa-2022-results-volume-i-and-ii-country-notes_ed6fbcc5-en/turkiye_d67e6c05-en.html
+OECD. (2023b). *PISA 2022 results (Volume I and II) – Country notes: Türkiye*. OECD Publishing. https://www.oecd.org/en/publications/pisa-2022-results-volume-i-and-ii-country-notes_ed6fbcc5-en/turkiye_d67e6c05-en.html
 
-OECD. (2023d). *PISA 2022 database* [Data set]. https://www.oecd.org/en/data/datasets/pisa-2022-database.html (files: https://webfs.oecd.org/pisa2022/index.html; accessed 30 November 2026)
+OECD. (2023c). *PISA 2022 database* [Data set]. https://www.oecd.org/en/data/datasets/pisa-2022-database.html (files: https://webfs.oecd.org/pisa2022/index.html; accessed 30 November 2026)
 
 OECD. (2024). *PISA 2022 technical report*. OECD Publishing. https://doi.org/10.1787/01820d6d-en
 

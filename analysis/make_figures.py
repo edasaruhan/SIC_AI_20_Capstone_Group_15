@@ -231,7 +231,8 @@ cb = fig.colorbar(im, ax=ax, shrink=0.75)
 cb.outline.set_visible(False)
 cb.ax.tick_params(labelsize=8)
 ax.set_title("Weighted correlations among key indices (|r| ≥ 0.30 labelled)")
-source(ax, "Source: OECD PISA 2022 database; authors' calculations (W_FSTUWT, pairwise).")
+source(ax, "Source: OECD PISA 2022 database; authors' calculations (W_FSTUWT, pairwise).",
+       offset=-78)
 fig.savefig(os.path.join(FIG, "fig6_correlations.png"))
 plt.close(fig)
 

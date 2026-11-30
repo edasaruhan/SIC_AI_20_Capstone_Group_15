@@ -61,6 +61,20 @@ def build_reference():
     if "Image Caption" in [s.name for s in st]:
         st["Image Caption"].font.size = Pt(9.5)
         st["Image Caption"].font.italic = True
+    # open in normal (not "Compatibility") mode in current Word versions
+    settings = d.settings.element
+    compat = settings.find(qn("w:compat"))
+    if compat is None:
+        compat = OxmlElement("w:compat")
+        settings.append(compat)
+    for cs in compat.findall(qn("w:compatSetting")):
+        if cs.get(qn("w:name")) == "compatibilityMode":
+            compat.remove(cs)
+    cs = OxmlElement("w:compatSetting")
+    cs.set(qn("w:name"), "compatibilityMode")
+    cs.set(qn("w:uri"), "http://schemas.microsoft.com/office/word")
+    cs.set(qn("w:val"), "15")
+    compat.append(cs)
     d.save(REF)
 
 
@@ -98,6 +112,10 @@ def tidy_tables(path):
                         r.font.size = Pt(9)
                         if i == 0:
                             r.font.bold = True
+    # breathing room above figures (they often follow a table directly)
+    for p in d.paragraphs:
+        if p._p.xpath(".//w:drawing"):
+            p.paragraph_format.space_before = Pt(10)
     d.save(path)
 
 

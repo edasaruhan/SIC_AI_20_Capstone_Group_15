@@ -2,6 +2,8 @@
 
 **Samsung Innovation Campus · AI Course (SIC AI 20) · Capstone, Group 15 · SDG 4 Quality Education**
 
+**Team:** Semih Bekdaş · Umut Çağlar Çelik · Efe Kağan Önem
+
 ErkenDestek ("early support") identifies 15-year-olds in Türkiye who are at risk of falling below **PISA Level 2 in mathematics**, the minimum-proficiency benchmark of **SDG indicator 4.1.1**. It uses explainable machine learning to separate the factors linked to that risk that schools can influence (anxiety, self-efficacy, disciplinary climate, belonging, truancy and others) from those they cannot (socio-economic status, gender, programme type). The planned outcome is a Streamlit "what-if" tool for teachers. All results describe associations in cross-sectional data, not causal effects.
 
 ## Key numbers (PISA 2022, Türkiye, our own weighted calculations)

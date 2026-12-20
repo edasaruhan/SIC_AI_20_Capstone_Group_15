@@ -1,0 +1,64 @@
+{
+  "seed": 42,
+  "sha256": "61bc9d858767f9753a620662720d5eeb8d4a3b2fd7400434664ba2ad04e8cf3e",
+  "n_features": {
+    "C": 1,
+    "B": 26,
+    "A": 44,
+    "A_noproxy": 42,
+    "B_noproxy": 25,
+    "A_clean": 40,
+    "B_clean": 25
+  },
+  "development": {
+    "schools": 157,
+    "students": 5778,
+    "share_below_L2": 0.3786021722771273,
+    "share_vocational": 0.2447883345907275,
+    "mean_ESCS": -1.160342971101533
+  },
+  "holdout": {
+    "schools": 39,
+    "students": 1472,
+    "share_below_L2": 0.42038892058173344,
+    "share_vocational": 0.29915237047655685,
+    "mean_ESCS": -1.2879400591204684
+  },
+  "folds": [
+    {
+      "schools": 31,
+      "students": 1147,
+      "share_below_L2": 0.3833208101188458,
+      "share_vocational": 0.28334984972498706,
+      "mean_ESCS": -1.100899454589618
+    },
+    {
+      "schools": 32,
+      "students": 1149,
+      "share_below_L2": 0.3629457880405895,
+      "share_vocational": 0.23512749933127627,
+      "mean_ESCS": -1.2052729992679332
+    },
+    {
+      "schools": 31,
+      "students": 1170,
+      "share_below_L2": 0.388776433204774,
+      "share_vocational": 0.24470736140450686,
+      "mean_ESCS": -0.991307874980623
+    },
+    {
+      "schools": 32,
+      "students": 1152,
+      "share_below_L2": 0.37396421322898654,
+      "share_vocational": 0.19275422640964204,
+      "mean_ESCS": -1.2556879052728442
+    },
+    {
+      "schools": 31,
+      "students": 1160,
+      "share_below_L2": 0.3828579673005243,
+      "share_vocational": 0.26574848148318114,
+      "mean_ESCS": -1.2650226064931338
+    }
+  ]
+}

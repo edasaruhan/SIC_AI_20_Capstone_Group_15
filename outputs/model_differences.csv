@@ -1,0 +1,9 @@
+first,second,auc_difference,ci_low,ci_high
+xgboost A,logreg A,0.01493,0.00543,0.02443
+xgboost A,lightgbm A,0.00060,-0.00359,0.00479
+xgboost A,random_forest A,0.01650,0.00690,0.02610
+xgboost B,logreg B,0.02525,0.01377,0.03673
+xgboost B,logreg C,0.12783,0.09992,0.15573
+xgboost A,xgboost B,0.06445,0.05063,0.07828
+xgboost A,xgboost A_noproxy,0.02084,0.01158,0.03010
+xgboost B,xgboost B_noproxy,0.00973,0.00375,0.01570

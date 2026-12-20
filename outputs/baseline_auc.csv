@@ -1,0 +1,8 @@
+model,feature_set,n_features,auc_mean,auc_min,auc_max,auc_fold_sd
+logreg,C,1,0.65173,0.64705,0.65551,0.01971
+logreg,B,26,0.75431,0.74757,0.76232,0.01551
+logreg,A,44,0.82908,0.82317,0.83306,0.01161
+logreg,A_noproxy,42,0.80238,0.79489,0.80795,0.01082
+logreg,B_noproxy,25,0.74228,0.73536,0.74804,0.01447
+logreg,A_clean,40,0.82217,0.81687,0.82611,0.01129
+logreg,B_clean,25,0.74959,0.74328,0.75739,0.01511

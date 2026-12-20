@@ -16,3 +16,8 @@ venv/
 
 # school-level results with school IDs (PISA terms: no school-identifiable data)
 outputs/school_risk_rates.csv
+
+# student-level model outputs and archives
+*.npy
+*.npz
+.pytest_cache/

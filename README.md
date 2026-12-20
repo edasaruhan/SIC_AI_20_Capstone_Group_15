@@ -26,22 +26,28 @@ ErkenDestek ("early support") identifies 15-year-olds in Türkiye who are at ris
 | Literature Review | [`reports/ErkenDestek_1_Literature_Review.docx`](reports/ErkenDestek_1_Literature_Review.docx) | [`src_md/01_Literature_Review.md`](src_md/01_Literature_Review.md) |
 | Data Research | [`reports/ErkenDestek_2_Data_Research.docx`](reports/ErkenDestek_2_Data_Research.docx) | [`src_md/02_Data_Research.md`](src_md/02_Data_Research.md) |
 | Technology Review | [`reports/ErkenDestek_3_Technology_Review.docx`](reports/ErkenDestek_3_Technology_Review.docx) | [`src_md/03_Technology_Review.md`](src_md/03_Technology_Review.md) |
+| Concept Note and Implementation Plan | [`reports/ErkenDestek_Concept_Note_and_Implementation_Plan.docx`](reports/ErkenDestek_Concept_Note_and_Implementation_Plan.docx) | |
+| Data Preparation and Model Exploration | [`reports/ErkenDestek_4_Data_Preparation_and_Model_Exploration.docx`](reports/ErkenDestek_4_Data_Preparation_and_Model_Exploration.docx) | code in [`modeling/`](modeling/) |
 
 ## Repository structure
 
 ```
 analysis/        Python scripts: data extraction + weighted statistics, sensitivity checks, figures, report build
-figures/         Charts used in the Data Research report
+modeling/        Preparation, grouped cross-validation, models, evaluation and fairness code
+tools/           Check that stops PISA microdata from being published
+tests/           Automated tests (synthetic data, no PISA files needed)
+.githooks/       pre-push hook that runs the microdata check
+figures/         Charts used in the reports
 outputs/         Result tables (CSV/JSON) behind every number in the reports
 reports/         Final Word documents
 src_md/          Markdown sources of the reports (+ Word style template)
-data/            (not in git) Türkiye subset created by the analysis script
+data/            (not in git) Türkiye subset, school split and student-level predictions
 ```
 
 ## Reproducing the analysis
 
 1. Download the PISA 2022 student and school questionnaire files (SPSS) from the OECD and unzip them into one folder: https://webfs.oecd.org/pisa2022/index.html (`STU_QQQ_SPSS.zip`, `SCH_QQQ_SPSS.zip`).
-2. Install the requirements: `pip install -r requirements.txt`.
+2. Use **Python 3.12** and install the requirements: `pip install -r requirements.txt`.
 3. Run:
    ```bash
    python analysis/eda_pisa2022_tur.py <folder with the .SAV files>   # writes data/ and outputs/ (about 4 minutes)
@@ -50,7 +56,31 @@ data/            (not in git) Türkiye subset created by the analysis script
    python analysis/build_docs.py                                     # optional, needs pandoc
    ```
 
+4. Train and evaluate the models (about 8 minutes on a laptop with 8 free cores):
+   ```bash
+   python -m modeling.prepare            # labels, feature sets, fixed split (39 hold-out schools)
+   python -m modeling.train_baselines    # logistic regression
+   python -m modeling.evaluate           # metrics, calibration and fairness of the baselines
+   python -m modeling.train_trees        # random forest, XGBoost, LightGBM + comparison table
+   python -m modeling.train_mlp          # multilayer perceptron
+   python -m modeling.report_figures     # figures 10 and 11
+   python -m pytest                      # tests
+   ```
+   Everyone must get the same split: compare the `sha256` value printed by `modeling.prepare` with `outputs/split_summary.json`.
+
+The results in the Data Research report were produced with Python 3.11 and earlier package versions. With the versions now pinned, all population figures are identical and the preliminary AUC values differ by at most about 0.004.
+
 Population estimates use the final student weight `W_FSTUWT`, standard errors use the 80 Fay BRR replicate weights combined with the between-plausible-value variance (Rubin's rules), and every statistic involving the mathematics score uses all ten plausible values.
+
+## Before your first push: switch on the microdata check
+
+Run this once on each computer, inside the repository:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+From then on every `git push` is stopped if a commit contains raw data, student or school identifiers, weights or plausible values. To run the check by hand: `python tools/check_microdata.py`.
 
 ## Data source and licence
 

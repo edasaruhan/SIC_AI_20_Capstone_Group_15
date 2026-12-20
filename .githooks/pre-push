@@ -1,0 +1,9 @@
+#!/bin/sh
+# Runs before every "git push". Activate once per computer: git config core.hooksPath .githooks
+for py in .venv/Scripts/python.exe .venv/bin/python python3 python; do
+    if "$py" -c "import sys; sys.exit(sys.version_info < (3, 9))" >/dev/null 2>&1; then
+        exec "$py" tools/check_microdata.py --push
+    fi
+done
+echo "Microdata check could not run: no Python found. Push stopped."
+exit 1
